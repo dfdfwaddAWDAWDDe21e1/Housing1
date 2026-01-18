@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:HouseApp.ViewModels"
+             x:Class="HouseApp.Views.HouseManagementPage"
+             x:DataType="vm:HouseManagementViewModel"
+             BackgroundColor="{StaticResource AppBg}">
+
+    <Grid RowDefinitions="Auto,*">
+        
+        <!-- Header with Back Button -->
+        <Grid Grid.Row="0" BackgroundColor="#6D28D9" Padding="16,12">
+            <HorizontalStackLayout Spacing="12" VerticalOptions="Center">
+                <Button Text="←" 
+                        FontSize="24"
+                        TextColor="White"
+                        BackgroundColor="Transparent"
+                        Clicked="OnBackButtonClicked"/>
+                <Label Text="{Binding PageTitle}" 
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       VerticalOptions="Center"/>
+            </HorizontalStackLayout>
+        </Grid>
+
+    <ScrollView Grid.Row="1">
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <!-- House Details Form -->
+            <Border StrokeThickness="1"
+                    Stroke="{StaticResource Border}"
+                    BackgroundColor="{StaticResource CardBg}"
+                    Padding="20"
+                    StrokeShape="RoundRectangle 12">
+                <VerticalStackLayout Spacing="18">
+                    
+                    <Label Text="House Details"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextPrimary}"/>
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="House Name"
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextMuted}"/>
+                        <Border StrokeThickness="1"
+                                Stroke="{StaticResource Border}"
+                                BackgroundColor="White"
+                                Padding="12"
+                                StrokeShape="RoundRectangle 8">
+                            <Entry Text="{Binding HouseName}"
+                                   Placeholder="e.g., Student House Downtown"
+                                   FontSize="16"
+                                   TextColor="{StaticResource TextPrimary}"
+                                   PlaceholderColor="{StaticResource TextMuted}"
+                                   BackgroundColor="Transparent"/>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Address"
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextMuted}"/>
+                        <Border StrokeThickness="1"
+                                Stroke="{StaticResource Border}"
+                                BackgroundColor="White"
+                                Padding="12"
+                                StrokeShape="RoundRectangle 8">
+                            <Entry Text="{Binding Address}"
+                                   Placeholder="e.g., 123 Main Street, City"
+                                   FontSize="16"
+                                   TextColor="{StaticResource TextPrimary}"
+                                   PlaceholderColor="{StaticResource TextMuted}"
+                                   BackgroundColor="Transparent"/>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Monthly Rent (€)"
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextMuted}"/>
+                        <Border StrokeThickness="1"
+                                Stroke="{StaticResource Border}"
+                                BackgroundColor="White"
+                                Padding="12"
+                                StrokeShape="RoundRectangle 8">
+                            <Entry Text="{Binding MonthlyRent}"
+                                   Keyboard="Numeric"
+                                   Placeholder="0.00"
+                                   FontSize="16"
+                                   TextColor="{StaticResource TextPrimary}"
+                                   PlaceholderColor="{StaticResource TextMuted}"
+                                   BackgroundColor="Transparent"/>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Utilities Cost (€)"
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextMuted}"/>
+                        <Border StrokeThickness="1"
+                                Stroke="{StaticResource Border}"
+                                BackgroundColor="White"
+                                Padding="12"
+                                StrokeShape="RoundRectangle 8">
+                            <Entry Text="{Binding UtilitiesCost}"
+                                   Keyboard="Numeric"
+                                   Placeholder="0.00"
+                                   FontSize="16"
+                                   TextColor="{StaticResource TextPrimary}"
+                                   PlaceholderColor="{StaticResource TextMuted}"
+                                   BackgroundColor="Transparent"/>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Water Bill Cost (€)"
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextMuted}"/>
+                        <Border StrokeThickness="1"
+                                Stroke="{StaticResource Border}"
+                                BackgroundColor="White"
+                                Padding="12"
+                                StrokeShape="RoundRectangle 8">
+                            <Entry Text="{Binding WaterBillCost}"
+                                   Keyboard="Numeric"
+                                   Placeholder="0.00"
+                                   FontSize="16"
+                                   TextColor="{StaticResource TextPrimary}"
+                                   PlaceholderColor="{StaticResource TextMuted}"
+                                   BackgroundColor="Transparent"/>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Maximum Occupants"
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextMuted}"/>
+                        <Border StrokeThickness="1"
+                                Stroke="{StaticResource Border}"
+                                BackgroundColor="White"
+                                Padding="12"
+                                StrokeShape="RoundRectangle 8">
+                            <Entry Text="{Binding MaxOccupants}"
+                                   Keyboard="Numeric"
+                                   Placeholder="1"
+                                   FontSize="16"
+                                   TextColor="{StaticResource TextPrimary}"
+                                   PlaceholderColor="{StaticResource TextMuted}"
+                                   BackgroundColor="Transparent"/>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="House Password (Optional)"
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextMuted}"/>
+                        <Border StrokeThickness="1"
+                                Stroke="{StaticResource Border}"
+                                BackgroundColor="White"
+                                Padding="12"
+                                StrokeShape="RoundRectangle 8">
+                            <Entry Text="{Binding HousePassword}"
+                                   Placeholder="Set a password for your house"
+                                   FontSize="16"
+                                   TextColor="{StaticResource TextPrimary}"
+                                   PlaceholderColor="{StaticResource TextMuted}"
+                                   BackgroundColor="Transparent"/>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- House Code - Only visible for existing houses -->
+                    <VerticalStackLayout Spacing="8" IsVisible="{Binding IsExistingHouse}">
+                        <Label Text="House Code (Share with students)"
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextMuted}"/>
+                        <Border StrokeThickness="1"
+                                Stroke="{StaticResource AccentBorder}"
+                                BackgroundColor="{StaticResource AccentLight}"
+                                Padding="12"
+                                StrokeShape="RoundRectangle 8">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                <Label Text="{Binding HouseCode}"
+                                       FontSize="18"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Accent}"
+                                       VerticalOptions="Center"
+                                       HorizontalOptions="Start"/>
+                                <Button Grid.Column="1"
+                                        Text="📋 Copy"
+                                        Command="{Binding CopyHouseCodeCommand}"
+                                        BackgroundColor="{StaticResource Accent}"
+                                        TextColor="White"
+                                        FontSize="14"
+                                        Padding="12,8"
+                                        CornerRadius="6"/>
+                            </Grid>
+                        </Border>
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Create/Save Button -->
+            <Button Text="{Binding SaveButtonText}"
+                    Command="{Binding SaveHouseCommand}"
+                    BackgroundColor="{StaticResource Accent}"
+                    TextColor="White"
+                    FontSize="16"
+                    FontAttributes="Bold"
+                    Padding="16"
+                    CornerRadius="10"
+                    IsEnabled="{Binding IsLoading, Converter={StaticResource InvertedBoolConverter}}"/>
+
+            <!-- Edit and Delete Buttons - Only for existing houses -->
+            <VerticalStackLayout Spacing="12" IsVisible="{Binding IsExistingHouse}">
+                <Button Text="🗑️ Delete House"
+                        Command="{Binding DeleteHouseCommand}"
+                        BackgroundColor="#EF4444"
+                        TextColor="White"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        Padding="16"
+                        CornerRadius="10"
+                        IsEnabled="{Binding IsLoading, Converter={StaticResource InvertedBoolConverter}}"/>
+            </VerticalStackLayout>
+
+            <!-- Loading Indicator -->
+            <ActivityIndicator IsRunning="{Binding IsLoading}"
+                              IsVisible="{Binding IsLoading}"
+                              Color="{StaticResource Accent}"
+                              VerticalOptions="Center"
+                              HorizontalOptions="Center"
+                              Margin="0,20"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+    </Grid>
+</ContentPage>

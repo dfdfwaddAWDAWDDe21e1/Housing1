@@ -1,0 +1,252 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="HouseApp.Views.HomePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewModels="clr-namespace:HouseApp.ViewModels"
+    x:DataType="viewModels:HomeViewModel"
+    Title="Home"
+    BackgroundColor="{StaticResource AppBg}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="18">
+
+            <!-- Top: Today's date -->
+            <VerticalStackLayout Spacing="2">
+                <Label Text="{Binding DayName}"
+                       FontSize="26"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource TextPrimary}" />
+                <Label Text="{Binding FullDate}"
+                       FontSize="14"
+                       TextColor="{StaticResource TextMuted}" />
+            </VerticalStackLayout>
+
+            <!-- Rent Card -->
+            <Frame CornerRadius="18"
+                   HasShadow="True"
+                   Padding="0"
+                   BackgroundColor="Transparent">
+
+                <Grid Padding="18">
+                    <Grid.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#7C3AED" Offset="0.0" />
+                            <GradientStop Color="#4F46E5" Offset="1.0" />
+                        </LinearGradientBrush>
+                    </Grid.Background>
+
+                    <!-- Content when payment exists -->
+                    <VerticalStackLayout Spacing="10" IsVisible="{Binding HasNextPayment}">
+
+                        <!-- Top row: title + status chip -->
+                        <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                            <Label Text="Monthly Rent"
+                                   FontSize="14"
+                                   TextColor="White"
+                                   Opacity="0.9" />
+
+                            <!-- Status chip with dynamic color -->
+                            <Frame Grid.Column="1"
+                                   CornerRadius="14"
+                                   Padding="10,5"
+                                   HasShadow="False"
+                                   BackgroundColor="{Binding StatusColor}">
+                                <Label Text="{Binding StatusText}"
+                                       FontSize="11"
+                                       FontAttributes="Bold"
+                                       TextColor="White" />
+                            </Frame>
+                        </Grid>
+
+                        <Label Text="{Binding NextPaymentAmount}"
+                               FontSize="34"
+                               FontAttributes="Bold"
+                               TextColor="White" />
+
+                        <!-- Days until due display -->
+                        <Label Text="{Binding DaysUntilDueText}"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="White"
+                               Opacity="0.95"
+                               IsVisible="{Binding HasNextPayment}"/>
+
+                        <!-- Bottom row: due date chip + pay button -->
+                        <HorizontalStackLayout Spacing="8">
+                            <Frame CornerRadius="14"
+                                   Padding="10,6"
+                                   HasShadow="False"
+                                   BackgroundColor="#FFFFFF"
+                                   Opacity="0.18">
+                                <Label Text="{Binding NextPaymentDueDate}"
+                                       FontSize="12"
+                                       TextColor="White" />
+                            </Frame>
+
+                            <!-- Pay Now button only for pending payments -->
+                            <Frame CornerRadius="14"
+                                   Padding="10,6"
+                                   HasShadow="False"
+                                   BackgroundColor="#FFFFFF"
+                                   Opacity="0.3"
+                                   IsVisible="{Binding IsOverdue, Converter={StaticResource InvertedBoolConverter}}">
+                                <Frame.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding NavigateToPaymentCommand}" />
+                                </Frame.GestureRecognizers>
+                                <Label Text="Pay Now →"
+                                       FontSize="12"
+                                       FontAttributes="Bold"
+                                       TextColor="White" />
+                            </Frame>
+                            
+                            <!-- Overdue warning button -->
+                            <Frame CornerRadius="14"
+                                   Padding="10,6"
+                                   HasShadow="False"
+                                   BackgroundColor="#EF4444"
+                                   IsVisible="{Binding IsOverdue}">
+                                <Frame.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding NavigateToPaymentCommand}" />
+                                </Frame.GestureRecognizers>
+                                <Label Text="Pay Overdue →"
+                                       FontSize="12"
+                                       FontAttributes="Bold"
+                                       TextColor="White" />
+                            </Frame>
+                        </HorizontalStackLayout>
+
+                    </VerticalStackLayout>
+
+                    <!-- Fallback content when no payment exists -->
+                    <VerticalStackLayout Spacing="10" IsVisible="{Binding HasNoNextPayment}" 
+                                        HorizontalOptions="Center" 
+                                        VerticalOptions="Center"
+                                        Padding="20">
+                        <Label Text="No Pending Payments"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="White"
+                               HorizontalOptions="Center" />
+                        <Label Text="You're all caught up! 🎉"
+                               FontSize="14"
+                               TextColor="White"
+                               Opacity="0.9"
+                               HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+
+                </Grid>
+            </Frame>
+
+            <!-- House Info Section -->
+            <VerticalStackLayout Spacing="12" IsVisible="{Binding CurrentHouse, Converter={StaticResource NullToBoolConverter}}">
+                <Label Text="Your House"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource TextPrimary}" />
+
+                <Frame CornerRadius="16"
+                       HasShadow="False"
+                       Padding="16"
+                       BackgroundColor="{StaticResource CardBg}"
+                       BorderColor="{StaticResource Border}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="{Binding CurrentHouse.Name}"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextPrimary}" />
+                        <Label Text="{Binding CurrentHouse.Address}"
+                               FontSize="14"
+                               TextColor="{StaticResource TextMuted}"
+                               LineBreakMode="WordWrap" />
+                    </VerticalStackLayout>
+                </Frame>
+            </VerticalStackLayout>
+
+            <!-- Upcoming Payments Section -->
+            <VerticalStackLayout Spacing="12" IsVisible="{Binding HasNextPayment}">
+                <Label Text="Payment Details"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource TextPrimary}" />
+
+                <Frame CornerRadius="16"
+                       HasShadow="False"
+                       Padding="16"
+                       BackgroundColor="{StaticResource CardBg}"
+                       BorderColor="{StaticResource Border}">
+                    <VerticalStackLayout Spacing="12">
+                        <!-- Due Date -->
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                            <Label Grid.Column="0"
+                                   Text="📅"
+                                   FontSize="24"
+                                   VerticalOptions="Center" />
+                            <VerticalStackLayout Grid.Column="1" Spacing="4">
+                                <Label Text="Due Date"
+                                       FontSize="12"
+                                       TextColor="{StaticResource TextMuted}" />
+                                <Label Text="{Binding NextPayment.DueDate, StringFormat='{0:MMMM dd, yyyy}'}"
+                                       FontSize="16"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource TextPrimary}" />
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <!-- Divider -->
+                        <BoxView HeightRequest="1"
+                                 BackgroundColor="{StaticResource Border}"
+                                 Margin="0,4" />
+
+                        <!-- Amount -->
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                            <Label Grid.Column="0"
+                                   Text="💰"
+                                   FontSize="24"
+                                   VerticalOptions="Center" />
+                            <VerticalStackLayout Grid.Column="1" Spacing="4">
+                                <Label Text="Amount"
+                                       FontSize="12"
+                                       TextColor="{StaticResource TextMuted}" />
+                                <Label Text="{Binding NextPaymentAmount}"
+                                       FontSize="16"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource TextPrimary}" />
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <!-- Divider -->
+                        <BoxView HeightRequest="1"
+                                 BackgroundColor="{StaticResource Border}"
+                                 Margin="0,4" />
+
+                        <!-- Status -->
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                            <Label Grid.Column="0"
+                                   Text="ℹ️"
+                                   FontSize="24"
+                                   VerticalOptions="Center" />
+                            <VerticalStackLayout Grid.Column="1" Spacing="4">
+                                <Label Text="Status"
+                                       FontSize="12"
+                                       TextColor="{StaticResource TextMuted}" />
+                                <Label Text="{Binding DaysUntilDueText}"
+                                       FontSize="16"
+                                       FontAttributes="Bold"
+                                       TextColor="{Binding StatusColor}" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Frame>
+            </VerticalStackLayout>
+
+            <!-- Loading Indicator -->
+            <ActivityIndicator IsRunning="{Binding IsLoading}"
+                             Color="{StaticResource Accent}"
+                             Margin="0,20"
+                             IsVisible="{Binding IsLoading}"
+                             HorizontalOptions="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
